@@ -99,6 +99,11 @@ face.setState(FaceView.State.THINKING);
 Then follow the [guide](docs/setup.md) with your own app's file and name. [sample](sample) is the smallest app with all of
 this in it.
 
+**[From the sample to your own](docs/your-own.md)** shows how far it can go, with pictures of Haze, our own assistant on this
+library, and how to get there: your picture, your assistant, your voice.
+
+[![Haze on the same library](docs/images/haze.webp)](docs/your-own.md)
+
 ## Commands
 
 For an app named `com.example.wall`:
