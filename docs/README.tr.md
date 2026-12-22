@@ -43,7 +43,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'io.github.yarimbyte:haze-kiosk:0.1.0@aar'
+    implementation 'io.github.yarimbyte:haze-kiosk:0.2.0@aar'
 }
 ```
 
