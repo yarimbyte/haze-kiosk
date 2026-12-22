@@ -100,6 +100,11 @@ face.setState(FaceView.State.THINKING);
 Sonra [rehberi](setup.tr.md) kendi uygulamanızın dosyası ve adıyla izleyin. [sample](../sample) bunların hepsinin içinde
 olduğu en küçük uygulamadır.
 
+**[Örnekten kendinizinkine](your-own.tr.md)** nereye kadar gidebileceğini, bu kütüphaneyle çalışan kendi asistanımız Haze'in
+fotoğraflarıyla gösterir ve oraya nasıl gelineceğini anlatır: kendi görseliniz, kendi asistanınız, kendi sesiniz.
+
+[![Aynı kütüphaneyle Haze](images/haze.webp)](your-own.tr.md)
+
 ## Komutlar
 
 Adı `com.example.wall` olan uygulama için:
