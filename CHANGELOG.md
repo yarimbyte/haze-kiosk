@@ -4,6 +4,10 @@ Versions follow semantic versioning. The version is in `VERSION` and in the git 
 
 ## Unreleased
 
+## 0.2.0
+
+- `kiosk_lock_screen`: the home screen can come up without Android's lock screen before it.
+
 ## 0.1.0
 
 First version.
