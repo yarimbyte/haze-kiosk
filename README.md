@@ -130,6 +130,7 @@ The same command with another ending. Each answers with the state of the lock.
 | `kiosk_allowed` | empty | Package names that open besides your app |
 | `kiosk_browser` | `true` | The default browser opens |
 | `kiosk_camera` | `true` | The default camera opens |
+| `kiosk_lock_screen` | `true` | Whether Android's own lock screen shows; with `false` the home screen comes up at once. A device with a PIN keeps it |
 | `kiosk_vpn` | empty | A VPN app that opens and that Android connects after a restart |
 
 ## Good to know

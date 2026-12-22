@@ -131,6 +131,7 @@ Aynı komutun sonu değişir. Her biri kilidin durumunu yazar.
 | `kiosk_allowed` | boş | Uygulamanız dışında açılan paket adları |
 | `kiosk_browser` | `true` | Varsayılan tarayıcı açılır |
 | `kiosk_camera` | `true` | Varsayılan kamera açılır |
+| `kiosk_lock_screen` | `true` | Android'in kendi kilit ekranı görünsün mü; `false` ise ekran açılınca doğrudan ana ekran gelir. PIN'li cihazda kilit ekranı kalır |
 | `kiosk_vpn` | boş | Açılan ve yeniden başlayınca Android'in bağladığı VPN uygulaması |
 
 ## Bilmekte yarar var
