@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="text">#E6F1F9</color>
+    <color name="muted">#9DB4C6</color>
+    <color name="ice">#A8DAF5</color>
+    <color name="ink">#06273A</color>
+    <color name="box">#73081420</color>
+    <color name="box_line">#4DA8DAF5</color>
+    <color name="veil">#F2050B13</color>
+</resources>

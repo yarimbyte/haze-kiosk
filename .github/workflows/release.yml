@@ -1,0 +1,29 @@
+# A push to main with a new VERSION becomes the tag v<version> and a GitHub release with its CHANGELOG notes the library file and the ready-made sample app.
+name: release
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(cat VERSION)
+          if git ls-remote --exit-code --tags origin "refs/tags/v$version" >/dev/null; then
+            echo "v$version is already released."
+            exit 0
+          fi
+          sh .github/scripts/release-notes.sh > ../notes.md
+          JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew :haze-kiosk:testDebugUnitTest :haze-kiosk:assembleRelease :sample:assembleRelease
+          cp haze-kiosk/build/outputs/aar/haze-kiosk-release.aar "../haze-kiosk-$version.aar"
+          cp sample/build/outputs/apk/release/sample-release.apk "../haze-kiosk-sample-$version.apk"
+          gh release create "v$version" "../haze-kiosk-$version.aar" "../haze-kiosk-sample-$version.apk" --target "$GITHUB_SHA" --title "v$version" --notes-file ../notes.md

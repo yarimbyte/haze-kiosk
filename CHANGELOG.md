@@ -1,0 +1,16 @@
+# Changelog
+
+Versions follow semantic versioning. The version is in `VERSION` and in the git tag (`v0.1.0`).
+
+## Unreleased
+
+## 0.1.0
+
+First version.
+
+- Locks a device to the app's own home screen and the apps it lets in, also after a restart.
+- Switched over the cable with `ON`, `OFF`, `STATUS` and `RELEASE`, or from the app.
+- Can keep a VPN app connected after a restart.
+- Android's "Allow USB debugging?" question opens under the lock.
+- `FaceView`: a face drawn by code that listens, thinks and speaks with your app.
+- A ready-made sample app to try the lock without writing code.

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browser">Tarayıcı</string>
+    <string name="camera">Kamera</string>
+    <string name="settings">Ayarlar</string>
+    <string name="apps">Uygulamalar</string>
+    <string name="ask">Saat kaç?</string>
+    <string name="stop">Durdur</string>
+    <string name="step_question">Soru: Saat kaç?</string>
+    <string name="step_clock">Saate bakıyor: %1$s</string>
+    <string name="step_battery">Şarja bakıyor: %1$s</string>
+    <string name="answer">Saat %1$s. Şarj %2$s.</string>
+</resources>

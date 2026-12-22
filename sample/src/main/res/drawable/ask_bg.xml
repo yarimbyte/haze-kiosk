@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The button in the middle: a lit disc in a faint ring. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#66FFFFFF">
+    <item>
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="#1F5BBDF0" />
+                </shape>
+            </item>
+            <item android:bottom="9dp" android:left="9dp" android:right="9dp" android:top="9dp">
+                <shape android:shape="oval">
+                    <gradient
+                        android:centerX="0.5"
+                        android:centerY="0.38"
+                        android:endColor="#3D93C6"
+                        android:centerColor="#74C3EE"
+                        android:gradientRadius="60%"
+                        android:startColor="#C9ECFD"
+                        android:type="radial" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</ripple>

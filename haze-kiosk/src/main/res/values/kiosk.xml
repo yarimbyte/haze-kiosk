@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the app sets by giving a resource of the same name its own value. -->
+<resources>
+    <!-- Package names that open besides the app itself. One that is not installed is skipped. -->
+    <string-array name="kiosk_allowed" translatable="false" />
+    <!-- Whether the default browser and the default camera open. -->
+    <bool name="kiosk_browser">true</bool>
+    <bool name="kiosk_camera">true</bool>
+    <!-- A VPN app Android itself connects after a restart; it is let in too. Empty for none. -->
+    <string name="kiosk_vpn" translatable="false" />
+</resources>
