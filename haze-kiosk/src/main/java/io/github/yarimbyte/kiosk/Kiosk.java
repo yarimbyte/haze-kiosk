@@ -88,6 +88,7 @@ public final class Kiosk {
         if (!owner(context)) return;
         prefs(context).edit().putBoolean(KEY_ON, false).commit();
         policy(context).setLockTaskPackages(admin(context), new String[0]);
+        policy(context).setKeyguardDisabled(admin(context), false);
         policy(context).clearPackagePersistentPreferredActivities(admin(context), context.getPackageName());
     }
 
@@ -135,6 +136,8 @@ public final class Kiosk {
         filter.addCategory(Intent.CATEGORY_HOME);
         filter.addCategory(Intent.CATEGORY_DEFAULT);
         policy.addPersistentPreferredActivity(admin, filter, home(context));
+        // Android refuses this on a device with a PIN: its lock screen stays there.
+        policy.setKeyguardDisabled(admin, !context.getResources().getBoolean(R.bool.kiosk_lock_screen));
         connectVpn(context, policy, admin);
     }
 

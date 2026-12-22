@@ -6,6 +6,8 @@
     <!-- Whether the default browser and the default camera open. -->
     <bool name="kiosk_browser">true</bool>
     <bool name="kiosk_camera">true</bool>
+    <!-- Whether Android's own lock screen shows when the screen comes on. A device with a PIN always shows it. -->
+    <bool name="kiosk_lock_screen">true</bool>
     <!-- A VPN app Android itself connects after a restart; it is let in too. Empty for none. -->
     <string name="kiosk_vpn" translatable="false" />
 </resources>
