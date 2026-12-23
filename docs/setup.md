@@ -50,7 +50,7 @@ Greyed out on a Samsung? Turn off Settings > Security and privacy > **Auto Block
 
 1. Download [Android's platform tools](https://developer.android.com/tools/releases/platform-tools) for your computer and
    unpack the zip file.
-2. Download `haze-kiosk-sample-0.2.1.apk` from the [release page](https://github.com/yarimbyte/haze-kiosk/releases) and put it
+2. Download `haze-kiosk-sample-0.2.2.apk` from the [release page](https://github.com/yarimbyte/haze-kiosk/releases) and put it
    into the unpacked `platform-tools` folder, next to `adb`.
 3. Open a terminal in that folder. On Windows: open the folder, click the address bar, type `powershell` and press Enter.
 
@@ -76,7 +76,7 @@ adb shell pm has-feature android.software.device_admin
 ## 5. Install the app
 
 ```sh
-adb install haze-kiosk-sample-0.2.1.apk
+adb install haze-kiosk-sample-0.2.2.apk
 ```
 
 The answer is `Success`.
