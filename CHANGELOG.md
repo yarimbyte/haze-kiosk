@@ -4,6 +4,10 @@ Versions follow semantic versioning. The version is in `VERSION` and in the git 
 
 ## Unreleased
 
+## 0.2.2
+
+- Pages only: Haze comes first, the ready-made sample right below. The library is unchanged.
+
 ## 0.2.1
 
 - Pages only: Haze speaking on the tablet, and what comes next. The library is unchanged.

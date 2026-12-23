@@ -7,13 +7,20 @@ Locks an Android tablet or phone to your own home screen and the few apps you ch
 Your app becomes the home screen that cannot be left. The browser, the camera and the apps on your list open; nothing
 else does. The lock comes back by itself after a restart.
 
+[![The orb of the locked tablet opens into Haze, a hologram that speaks](docs/images/haze-speaking.webp)](docs/your-own.md)
+
+This is how far it can go: Haze, our own assistant, on a tablet locked with this library. Haze's hologram is
+[not in the library yet](#coming-next).
+
+This is what you get today, the ready-made sample:
+
 ![The sample home screen thinks and then says the time](docs/images/face.webp)
 
 | Thinking | Speaking | Upright |
 |---|---|---|
 | ![Thinking](docs/images/thinking.webp) | ![Speaking](docs/images/speaking.webp) | ![Upright](docs/images/upright.webp) |
 
-This is the ready-made sample on a tablet, in Turkish; it follows the language of the device. The face is drawn by code and is
+The sample is in Turkish here; it follows the language of the device. The face is drawn by code and is
 nobody's likeness.
 
 ## Is it for you?
@@ -42,7 +49,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'io.github.yarimbyte:haze-kiosk:0.2.1@aar'
+    implementation 'io.github.yarimbyte:haze-kiosk:0.2.2@aar'
 }
 ```
 
@@ -82,7 +89,7 @@ Say what else opens, in `res/values/kiosk.xml`. This one lets the settings in:
 </resources>
 ```
 
-The face from the pictures is a view of the library. Your app tells it what it is doing (`IDLE`, `LISTENING`, `THINKING` or
+The face of the sample is a view of the library. Your app tells it what it is doing (`IDLE`, `LISTENING`, `THINKING` or
 `SPEAKING`) and, if it knows, how loud the voice is with `setLevel`:
 
 ```xml
@@ -102,11 +109,9 @@ this in it.
 **[From the sample to your own](docs/your-own.md)** shows how far it can go, with pictures of Haze, our own assistant on this
 library, and how to get there: your picture, your assistant, your voice.
 
-[![Haze on the same library: the orb of the locked tablet opens into a hologram that speaks](docs/images/haze-speaking.webp)](docs/your-own.md)
-
 ## Coming next
 
-The hologram above already runs on our own tablet. Its code is not in the library yet; we are making it ready to share.
+The hologram at the top already runs on our own tablet. Its code is not in the library yet; we are making it ready to share.
 
 - **A face from your own video**: one clip of a person speaking becomes a hologram that breathes, blinks and turns its head
 - **A mouth that follows the voice**: it moves with the letters that are heard, worked out on the device without an AI model.
