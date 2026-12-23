@@ -42,7 +42,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'io.github.yarimbyte:haze-kiosk:0.2.0@aar'
+    implementation 'io.github.yarimbyte:haze-kiosk:0.2.1@aar'
 }
 ```
 
@@ -102,7 +102,18 @@ this in it.
 **[From the sample to your own](docs/your-own.md)** shows how far it can go, with pictures of Haze, our own assistant on this
 library, and how to get there: your picture, your assistant, your voice.
 
-[![Haze on the same library](docs/images/haze.webp)](docs/your-own.md)
+[![Haze on the same library: the orb of the locked tablet opens into a hologram that speaks](docs/images/haze-speaking.webp)](docs/your-own.md)
+
+## Coming next
+
+The hologram above already runs on our own tablet. Its code is not in the library yet; we are making it ready to share.
+
+- **A face from your own video**: one clip of a person speaking becomes a hologram that breathes, blinks and turns its head
+- **A mouth that follows the voice**: it moves with the letters that are heard, worked out on the device without an AI model.
+  A voice that does not tell its letters opens the mouth as loud as it is
+- **Your own face and voice**: Haze's are not part of it
+
+There is no date yet.
 
 ## Commands
 
