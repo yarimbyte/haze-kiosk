@@ -43,7 +43,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'io.github.yarimbyte:haze-kiosk:0.2.0@aar'
+    implementation 'io.github.yarimbyte:haze-kiosk:0.2.1@aar'
 }
 ```
 
@@ -103,7 +103,18 @@ olduğu en küçük uygulamadır.
 **[Örnekten kendinizinkine](your-own.tr.md)** nereye kadar gidebileceğini, bu kütüphaneyle çalışan kendi asistanımız Haze'in
 fotoğraflarıyla gösterir ve oraya nasıl gelineceğini anlatır: kendi görseliniz, kendi asistanınız, kendi sesiniz.
 
-[![Aynı kütüphaneyle Haze](images/haze.webp)](your-own.tr.md)
+[![Aynı kütüphaneyle Haze: kilitli tabletteki orb açılır, konuşan bir holograma dönüşür](images/haze-speaking.webp)](your-own.tr.md)
+
+## Sırada ne var
+
+Yukarıdaki hologram bizim tabletimizde çalışıyor. Kodu henüz kütüphanede değil, paylaşmaya hazırlıyoruz.
+
+- **Kendi videonuzdan bir yüz**: konuşan birinin tek videosu nefes alan, göz kırpan ve başını çeviren bir holograma dönüşür
+- **Sesi izleyen bir ağız**: duyulan harflere göre oynar, cihazda hesaplanır, yapay zekâ modeli kullanmaz. Harflerini bildirmeyen
+  bir seste ağız sesin yüksekliğine göre açılır
+- **Kendi yüzünüz ve sesiniz**: Haze'inkiler buna dahil değil
+
+Tarihi henüz belli değil.
 
 ## Komutlar
 
