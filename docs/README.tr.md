@@ -7,13 +7,20 @@ Android tableti ya da telefonu kendi ana ekranınıza ve seçtiğiniz birkaç uy
 Uygulamanız çıkılamayan ana ekran olur. Tarayıcı, kamera ve listenizdeki uygulamalar açılır, başkası açılmaz. Tablet
 yeniden başlayınca kilit kendiliğinden geri gelir.
 
+[![Kilitli tabletteki orb açılır, konuşan hologram Haze'e dönüşür](images/haze-speaking.webp)](your-own.tr.md)
+
+Nereye kadar gidebileceği: bu kütüphaneyle kilitlenmiş bir tablette kendi asistanımız Haze. Haze'in hologramı
+[henüz kütüphanede değil](#sırada-ne-var).
+
+Bugün hazır gelen ise şu örnek uygulama:
+
 ![Örnek ana ekran düşünüyor, sonra saati söylüyor](images/face.webp)
 
 | Düşünüyor | Konuşuyor | Dikey |
 |---|---|---|
 | ![Düşünüyor](images/thinking.webp) | ![Konuşuyor](images/speaking.webp) | ![Dikey](images/upright.webp) |
 
-Bu, tabletteki hazır örnek uygulama. Cihazın dili Türkçeyse Türkçe yazar ve konuşur. Yüz kodla çizilir, kimseye ait
+Cihazın dili Türkçeyse Türkçe yazar ve konuşur. Yüz kodla çizilir, kimseye ait
 değildir.
 
 ## Kimler için
@@ -43,7 +50,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'io.github.yarimbyte:haze-kiosk:0.2.1@aar'
+    implementation 'io.github.yarimbyte:haze-kiosk:0.2.2@aar'
 }
 ```
 
@@ -83,7 +90,7 @@ Başka neyin açılacağını `res/values/kiosk.xml` dosyasına yazın. Bu örne
 </resources>
 ```
 
-Görüntülerdeki yüz kütüphanenin bir parçasıdır. Uygulamanız ona ne yaptığını söyler (`IDLE`, `LISTENING`, `THINKING` ya da
+Örnekteki yüz kütüphanenin bir parçasıdır. Uygulamanız ona ne yaptığını söyler (`IDLE`, `LISTENING`, `THINKING` ya da
 `SPEAKING`); sesin yüksekliğini biliyorsa `setLevel` ile onu da verir:
 
 ```xml
@@ -103,11 +110,9 @@ olduğu en küçük uygulamadır.
 **[Örnekten kendinizinkine](your-own.tr.md)** nereye kadar gidebileceğini, bu kütüphaneyle çalışan kendi asistanımız Haze'in
 fotoğraflarıyla gösterir ve oraya nasıl gelineceğini anlatır: kendi görseliniz, kendi asistanınız, kendi sesiniz.
 
-[![Aynı kütüphaneyle Haze: kilitli tabletteki orb açılır, konuşan bir holograma dönüşür](images/haze-speaking.webp)](your-own.tr.md)
-
 ## Sırada ne var
 
-Yukarıdaki hologram bizim tabletimizde çalışıyor. Kodu henüz kütüphanede değil, paylaşmaya hazırlıyoruz.
+En üstteki hologram bizim tabletimizde çalışıyor. Kodu henüz kütüphanede değil, paylaşmaya hazırlıyoruz.
 
 - **Kendi videonuzdan bir yüz**: konuşan birinin tek videosu nefes alan, göz kırpan ve başını çeviren bir holograma dönüşür
 - **Sesi izleyen bir ağız**: duyulan harflere göre oynar, cihazda hesaplanır, yapay zekâ modeli kullanmaz. Harflerini bildirmeyen
