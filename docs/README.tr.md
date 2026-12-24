@@ -9,8 +9,8 @@ yeniden başlayınca kilit kendiliğinden geri gelir.
 
 [![Kilitli tabletteki orb açılır, konuşan hologram Haze'e dönüşür](images/haze-speaking.webp)](your-own.tr.md)
 
-Nereye kadar gidebileceği: bu kütüphaneyle kilitlenmiş bir tablette kendi asistanımız Haze. Haze'in hologramı
-[henüz kütüphanede değil](#sırada-ne-var).
+Nereye kadar gidebileceği: bu kütüphaneyle kilitlenmiş bir tablette kendi asistanımız Haze. Böyle bir
+hologramı [kendi videonuzdan yapabilirsiniz](hologram.tr.md); Haze'in kendi yüzü ve sesi kütüphanede yok.
 
 Bugün hazır gelen ise şu örnek uygulama:
 
@@ -50,7 +50,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'io.github.yarimbyte:haze-kiosk:0.2.2@aar'
+    implementation 'io.github.yarimbyte:haze-kiosk:0.3.0@aar'
 }
 ```
 
@@ -104,22 +104,14 @@ Başka neyin açılacağını `res/values/kiosk.xml` dosyasına yazın. Bu örne
 face.setState(FaceView.State.THINKING);
 ```
 
+Aynı yüzün yerine gerçek bir yüzün hologramı da gelebilir: **[Konuşan hologram](hologram.tr.md)** onu kendi videonuzdan nasıl
+yapacağınızı, nasıl ses vereceğinizi ve nasıl gülümsediğini anlatır.
+
 Sonra [rehberi](setup.tr.md) kendi uygulamanızın dosyası ve adıyla izleyin. [sample](../sample) bunların hepsinin içinde
 olduğu en küçük uygulamadır.
 
 **[Örnekten kendinizinkine](your-own.tr.md)** nereye kadar gidebileceğini, bu kütüphaneyle çalışan kendi asistanımız Haze'in
 fotoğraflarıyla gösterir ve oraya nasıl gelineceğini anlatır: kendi görseliniz, kendi asistanınız, kendi sesiniz.
-
-## Sırada ne var
-
-En üstteki hologram bizim tabletimizde çalışıyor. Kodu henüz kütüphanede değil, paylaşmaya hazırlıyoruz.
-
-- **Kendi videonuzdan bir yüz**: konuşan birinin tek videosu nefes alan, göz kırpan ve başını çeviren bir holograma dönüşür
-- **Sesi izleyen bir ağız**: duyulan harflere göre oynar, cihazda hesaplanır, yapay zekâ modeli kullanmaz. Harflerini bildirmeyen
-  bir seste ağız sesin yüksekliğine göre açılır
-- **Kendi yüzünüz ve sesiniz**: Haze'inkiler buna dahil değil
-
-Tarihi henüz belli değil.
 
 ## Komutlar
 
@@ -157,6 +149,7 @@ Aynı komutun sonu değişir. Her biri kilidin durumunu yazar.
 - **Ayarlar'a izin vermek kilidi gevşetir.** Tableti eline alan ağı değiştirebilir ya da tableti sıfırlayabilir.
 - **Kilitliyken bildirimler ve son uygulamalar gizlidir.** Ana ekran düğmesi ve güç menüsü kalır.
 - **Güvenli mod uygulamanız olmadan başlar**, yani kilit de olmaz.
+- **Hologramın ağzı Android 13 ister.** Daha eskisinde kımıldar ve göz kırpar, ağzı kapalı durur.
 - **Ağ bağlantısı açmaz** ve hiçbir veri toplamaz.
 
 Android 16 yüklü Galaxy Tab S9 FE+ ile denendi. Başka cihazda denenmedi.

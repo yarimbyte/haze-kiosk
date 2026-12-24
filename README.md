@@ -9,8 +9,8 @@ else does. The lock comes back by itself after a restart.
 
 [![The orb of the locked tablet opens into Haze, a hologram that speaks](docs/images/haze-speaking.webp)](docs/your-own.md)
 
-This is how far it can go: Haze, our own assistant, on a tablet locked with this library. Haze's hologram is
-[not in the library yet](#coming-next).
+This is how far it can go: Haze, our own assistant, on a tablet locked with this library. A hologram like this
+[can be made from your own video](docs/hologram.md); Haze's own face and voice are not in the library.
 
 This is what you get today, the ready-made sample:
 
@@ -49,7 +49,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'io.github.yarimbyte:haze-kiosk:0.2.2@aar'
+    implementation 'io.github.yarimbyte:haze-kiosk:0.3.0@aar'
 }
 ```
 
@@ -103,22 +103,14 @@ The face of the sample is a view of the library. Your app tells it what it is do
 face.setState(FaceView.State.THINKING);
 ```
 
+The same view can show a hologram of a real face instead: **[A hologram that speaks](docs/hologram.md)** shows how to make one
+from your own video, how to give it a voice, and how it smiles.
+
 Then follow the [guide](docs/setup.md) with your own app's file and name. [sample](sample) is the smallest app with all of
 this in it.
 
 **[From the sample to your own](docs/your-own.md)** shows how far it can go, with pictures of Haze, our own assistant on this
 library, and how to get there: your picture, your assistant, your voice.
-
-## Coming next
-
-The hologram at the top already runs on our own tablet. Its code is not in the library yet; we are making it ready to share.
-
-- **A face from your own video**: one clip of a person speaking becomes a hologram that breathes, blinks and turns its head
-- **A mouth that follows the voice**: it moves with the letters that are heard, worked out on the device without an AI model.
-  A voice that does not tell its letters opens the mouth as loud as it is
-- **Your own face and voice**: Haze's are not part of it
-
-There is no date yet.
 
 ## Commands
 
@@ -156,6 +148,7 @@ The same command with another ending. Each answers with the state of the lock.
 - **Letting the settings in loosens the lock.** Whoever holds the tablet can then change the network or reset it.
 - **Notifications and recent apps are hidden** while the lock is on. The Home button and the power menu stay.
 - **Safe mode starts without your app**, so also without the lock.
+- **The hologram's mouth needs Android 13.** Before that it moves and blinks with its mouth shut.
 - **It opens no network connection** and collects nothing.
 
 Tried on a Galaxy Tab S9 FE+ with Android 16. Other devices have not been tried.

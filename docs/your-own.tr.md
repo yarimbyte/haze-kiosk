@@ -12,13 +12,13 @@ Kilitliyken Haze, saatin ve tarihin üstünde yanıp sönen bir ışık küresid
 
 ![Kilitli tablet: ışık küresi, saat ve tarih](images/haze-locked.webp)
 
-Haze'in kodu ve görseli bu depoda yok; kilit ve örneğin tasarımı var. Bu bölüm biraz Android programlama ister.
+Haze'in yüzü, sesi ve asistanı bu depoda yok; kilit, konuşan hologram ve örneğin tasarımı var. Bu bölüm biraz Android programlama ister.
 
 ## Yolda ne değişti
 
 | Örnekte | Haze'de |
 |---|---|
-| Kodla çizilen yüz | Aynı halkaların içinde hologram olarak kendi görselimiz |
+| Kodla çizilen yüz | Aynı halkaların içinde kendi videomuzdan yapılan hologram |
 | Düğme saati söylüyor | Düğme dinliyor, soru asistanımıza gidiyor |
 | Kutuda iki sabit adım var | Kutuda asistanın düşündükleri ve kullandığı araçlar o anda görünüyor |
 | Tarayıcı, kamera, ayarlar, uygulamalar | Kendi panelimiz, tarayıcı, yazmak için klavye, uygulamalar |
@@ -47,9 +47,10 @@ Düğmeler `res/layout/home.xml` dosyasında, neyi açtıkları `HomeActivity.on
 
 ### 3. Yüzü değiştirin
 
-`FaceView` kalabilir. Kendi görselinizi isterseniz `home.xml` içinde onun yerine bir `ImageView` koyun ve `HomeActivity`
-içindeki `face` satırlarını çıkarın. Arka planı saydam, tek renkli bir görsel koyu ekranda zaten hologram gibi durur.
-Kullanma hakkınız olan bir görsel seçin.
+Çizgi yüz kalabilir. İsterseniz [kendi videonuzdan bir hologram](hologram.tr.md#kendi-videonuzdan-yapın) yapın, klasörünü
+assets'e koyun ve `HomeActivity` içinde `face.setHologram("hologram")` çağırın. Dudaklar sesin
+kendisini ister: `say()` içinde cümleyi `speak` yerine `synthesizeToFile` ile yazıp [`VoicePlayer` ile çalın](hologram.tr.md#konuşturun).
+Kullanma hakkınız olan bir yüz seçin.
 
 ### 4. Asistanınızı bağlayın
 
