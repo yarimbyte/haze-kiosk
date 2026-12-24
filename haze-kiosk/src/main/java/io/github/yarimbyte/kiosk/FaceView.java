@@ -11,13 +11,16 @@ import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.view.View;
+import java.io.IOException;
 
 /**
  * The backdrop of a home screen, drawn by sums alone: a face of light inside slowly turning rings, and a line that moves
  * with a voice. It shows what your app is doing: {@link State} says what,
  * {@link #setLevel} how loud the voice is. It listens, thinks and says nothing by itself. It draws only while it is on
- * the screen, and stands still when animations are off in the system settings.
+ * the screen, and stands still when animations are off in the system settings. {@link #setHologram} puts a speaking
+ * hologram in the face's place. A sentence played by {@link VoicePlayer} moves the mouth by itself.
  */
 public final class FaceView extends View {
 
@@ -34,6 +37,11 @@ public final class FaceView extends View {
     private static final float HEAD_Y = 238;
     private static final float HEAD = 196;
     private static final float VOICE_LINE = 584;
+    /** The hologram is this wide; its face sits this far down the screen. */
+    private static final float HOLOGRAM = 474;
+    private static final float HOLOGRAM_Y = -48;
+    /** The loop for thinking, where the hologram has one. */
+    private static final String THINK = "think";
     private static final long CALM_FRAME_MS = 33;
     private static final float[] STROKE_WIDTH = { 3, 3, 2.4f, 2.4f, 1.2f, 1.2f, 1.8f, 1.6f, 1.6f, 1.8f };
     private static final float[] STROKE_LIGHT = { 0.55f, 0.55f, 0.95f, 0.95f, 0.6f, 0.6f, 0.7f, 0.8f, 0.8f, 0.7f };
@@ -59,6 +67,12 @@ public final class FaceView extends View {
     private float wave;
     private float unit;
     private float voiceLine = -1;
+    /** Where the hologram lies in the assets; null for the face drawn by code. */
+    private String folder;
+    /** Open only while the view is in a window. */
+    private Hologram hologram;
+    /** The expression asked for before the hologram was open. */
+    private String asked;
 
     public FaceView(Context context) {
         this(context, null);
@@ -89,9 +103,65 @@ public final class FaceView extends View {
         invalidate();
     }
 
-    /** How loud the voice is, 0..1, while listening or speaking. Never told, the mouth moves in a rhythm of its own. */
+    /** How loud the voice is, 0..1, while listening or speaking. A sentence played by
+     * {@link VoicePlayer} needs no telling. Never told, the face of lines moves its mouth in
+     * a rhythm of its own and the hologram keeps it shut. */
     public void setLevel(float now) {
         level = FaceShape.clamp(now);
+    }
+
+    /**
+     * Shows the hologram in this folder of your assets instead of the face drawn by code; null brings that one back. The
+     * folder is made by {@code scripts/make-hologram.py}.
+     */
+    public void setHologram(String assets) {
+        folder = assets;
+        closeHologram();
+        if (isAttachedToWindow()) openHologram();
+        invalidate();
+    }
+
+    /** Shows an expression of the hologram once, such as {@code smile}, as soon as nobody speaks or thinks. */
+    public void show(String expression) {
+        if (hologram == null) asked = folder == null ? null : expression;
+        else if (ValueAnimator.areAnimatorsEnabled()) hologram.play(expression);
+        invalidate();
+    }
+
+    @Override
+    protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        openHologram();
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        closeHologram();
+    }
+
+    private void openHologram() {
+        if (folder == null || hologram != null) return;
+        try {
+            hologram = new Hologram(getContext().getAssets(), folder);
+            if (asked != null) show(asked);
+            asked = null;
+        } catch (IOException e) {
+            // A home screen must stand: the face drawn by code does.
+            Log.e("FaceView", "no hologram: " + e.getMessage());
+        }
+    }
+
+    private void closeHologram() {
+        if (hologram != null) hologram.close();
+        hologram = null;
+    }
+
+    @Override
+    public void onVisibilityAggregated(boolean isVisible) {
+        super.onVisibilityAggregated(isVisible);
+        if (isVisible) Speech.seenBy(this);
+        else Speech.unseenBy(this);
     }
 
     /** Where the voice line runs, in pixels from the top: just above your buttons, for example. */
@@ -114,21 +184,49 @@ public final class FaceView extends View {
         boolean animated = ValueAnimator.areAnimatorsEnabled();
         long now = System.nanoTime();
         // A gap (the screen was away) is not caught up in one jump.
-        float dt = lastFrame == 0 || !animated ? 0 : Math.min(0.1f, (now - lastFrame) / 1e9f);
+        float passed = lastFrame == 0 ? 0 : Math.min(0.1f, (now - lastFrame) / 1e9f);
+        float dt = animated ? passed : 0;
         lastFrame = now;
         step(dt, animated);
-
-        float yaw = 0.1f * wave(0.07f) + thinking * 0.24f * wave(0.11f) + speaking * 0.06f * wave(0.4f);
-        float pitch = 0.05f + 0.02f * wave(0.13f) - 0.13f * thinking + speaking * 0.025f * wave(0.9f);
-        float scan = 0.9f - 2.2f * ((seconds * 0.45f) % 1f);
-        frame.set(yaw, pitch, mouth, lids(), thinking * wave(0.11f), scan, thinking);
 
         canvas.drawRect(0, 0, getWidth(), getHeight(), background);
         canvas.save();
         canvas.translate(getWidth() / 2f, top());
         canvas.scale(unit, unit);
         rings(canvas);
+        // With animations off it still has to come to rest.
+        if (hologram != null) hologram(canvas, passed, animated);
         voiceRings(canvas);
+        if (hologram == null) face(canvas);
+        canvas.restore();
+        canvas.drawRect(0, top() + 400 * unit, getWidth(), getHeight(), scrim);
+        voiceLine(canvas, voiceLine >= 0 ? voiceLine : top() + VOICE_LINE * unit);
+
+        if (!animated) {
+            // The still picture is opened on another thread: look again until it is there.
+            if (hologram != null && !hologram.rests()) postInvalidateDelayed(CALM_FRAME_MS);
+            return;
+        }
+        if (state == State.IDLE && thinking + speaking + listening + wave < 0.03f) postInvalidateDelayed(CALM_FRAME_MS);
+        else postInvalidateOnAnimation();
+    }
+
+    private void hologram(Canvas canvas, float dt, boolean animated) {
+        String loop = !animated ? Hologram.IDLE : state == State.SPEAKING ? Hologram.TALK : state == State.THINKING ? THINK : Hologram.IDLE;
+        if (animated || !hologram.rests()) hologram.step(loop, mouth, dt);
+        float height = HOLOGRAM * hologram.height() / hologram.width();
+        float top = HOLOGRAM_Y + 3 * wave(0.14f) - 3 * mouth;
+        box.set(-HOLOGRAM / 2, top, HOLOGRAM / 2, top + height);
+        float light = 0.82f + 0.18f * mouth + 0.06f * listening + 0.05f * thinking * wave(0.7f);
+        hologram.draw(canvas, box, light, seconds * 0.12f % 1);
+    }
+
+    private void face(Canvas canvas) {
+        float yaw = 0.1f * wave(0.07f) + thinking * 0.24f * wave(0.11f) + speaking * 0.06f * wave(0.4f);
+        float pitch = 0.05f + 0.02f * wave(0.13f) - 0.13f * thinking + speaking * 0.025f * wave(0.9f);
+        float scan = 0.9f - 2.2f * ((seconds * 0.45f) % 1f);
+        frame.set(yaw, pitch, mouth, lids(), thinking * wave(0.11f), scan, thinking);
+
         canvas.translate(0, HEAD_Y + 3 * wave(0.14f));
         canvas.scale(HEAD, HEAD);
         slices(canvas);
@@ -141,13 +239,6 @@ public final class FaceView extends View {
             line.setColor(alpha(PALE, STROKE_LIGHT[i]));
             canvas.drawPath(path, line);
         }
-        canvas.restore();
-        canvas.drawRect(0, top() + 400 * unit, getWidth(), getHeight(), scrim);
-        voiceLine(canvas, voiceLine >= 0 ? voiceLine : top() + VOICE_LINE * unit);
-
-        if (!animated) return;
-        if (state == State.IDLE && thinking + speaking + listening + wave < 0.03f) postInvalidateDelayed(CALM_FRAME_MS);
-        else postInvalidateOnAnimation();
     }
 
     /** A tall screen has room above the face. */
@@ -162,9 +253,10 @@ public final class FaceView extends View {
         speaking += ((state == State.SPEAKING ? 1 : 0) - speaking) * soft;
         listening += ((state == State.LISTENING ? 1 : 0) - listening) * soft;
         spin = (spin + dt * (4 + 66 * thinking + 10 * speaking)) % 360;
-        // Two unrelated rhythms read as syllables.
-        float rhythm = Math.abs(wave(2.3f)) * (0.45f + 0.55f * Math.abs(wave(0.83f)));
-        float target = state != State.SPEAKING ? 0 : level >= 0 ? level : rhythm;
+        Speech speech = Speech.current();
+        // Two unrelated rhythms read as syllables. A hologram's lips are too real for it: they wait for the voice.
+        float rhythm = hologram != null ? 0 : Math.abs(wave(2.3f)) * (0.45f + 0.55f * Math.abs(wave(0.83f)));
+        float target = state != State.SPEAKING ? 0 : speech != null ? speech.volume() : level >= 0 ? level : rhythm;
         wave += (loudness() - wave) * (animated ? 1 - (float) Math.exp(-10 * dt) : 1);
         mouth += (target - mouth) * (animated ? 1 - (float) Math.exp(-18 * dt) : 1);
     }

@@ -1,0 +1,141 @@
+// The hologram as one picture: the loop's picture, its lips parted and shaped over it, the rest of the face
+// going along with them, and the scan lines. Coordinates are pixels of the picture, or of the mouth's cut-out in it.
+uniform shader shown;
+uniform shader leaving;
+uniform shader bends;
+uniform shader shut;
+uniform shader wide;
+uniform shader parts;
+uniform shader mask;
+uniform shader faceGap;
+uniform shader faceWidth;
+uniform shader faceJaw;
+uniform shader faceBrow;
+
+uniform float light;
+uniform float band; // how far down the figure the band of light is, in pixels
+uniform float fade;
+uniform float2 bendAt;
+uniform float2 bendGrid;
+uniform float2 bendScale;
+uniform float bendStep;
+uniform float3 toMouthX;
+uniform float3 toMouthY;
+uniform float gain;
+uniform float laid; // how much of the mouth is laid over the picture: an expression has its own
+uniform float openJaw; // how much lower the chin is in the open mouth's picture
+uniform float2 mouthSize;
+uniform float2 corners;
+uniform float2 gums;
+uniform float2 seam;
+uniform float4 faceBox;
+uniform float faceStep;
+uniform float3 gapScale;
+uniform float3 widthScale;
+uniform float3 jawScale;
+uniform float3 browScale;
+uniform float4 face; // how far the lips are apart, the mouth is wider, the chin is lower; how high the brows are
+
+uniform float width;
+uniform float up;
+uniform float down;
+uniform float jaw;
+uniform float share;
+uniform float roll;
+
+const float3 DARK = float3(0.0549, 0.149, 0.2353);
+
+float3 numbers(half4 colour, float3 scale) {
+    return (float3(colour.rgb) * 255.0 - 128.0) / 127.0 * scale;
+}
+
+float2 mouthPlace(float2 p) {
+    return float2(dot(toMouthX, float3(p, 1.0)), dot(toMouthY, float3(p, 1.0)));
+}
+
+/** How the face moves (x, y) and is lit (z) at a point of the cut-out's plane. */
+float3 expression(float2 m) {
+    float2 at = m - faceBox.xy;
+    if (at.x < 0.0 || at.y < 0.0 || at.x > faceBox.z || at.y > faceBox.w) return float3(0.0);
+    at = (at + 0.5) / faceStep;
+    return face.x * numbers(faceGap.eval(at), gapScale) + face.y * numbers(faceWidth.eval(at), widthScale)
+        + face.z * numbers(faceJaw.eval(at), jawScale) + face.w * numbers(faceBrow.eval(at), browScale);
+}
+
+float2 bend(float2 p, float at) {
+    float2 cell = clamp(p / bendStep, float2(0.0), bendGrid - 1.0);
+    return numbers(bends.eval(cell + 0.5 + float2(at, 0.0)), float3(bendScale, 0.0)).xy;
+}
+
+/** The loop's picture; two of them are first bent to the same head and shoulders, then fade. */
+float4 figure(float2 p) {
+    if (fade >= 1.0) return float4(shown.eval(p + 0.5));
+    float2 a = bend(p, bendAt.x);
+    float2 b = bend(p, bendAt.y);
+    float2 middle = mix(b, a, fade);
+    return mix(float4(leaving.eval(p + b - middle + 0.5)), float4(shown.eval(p + a - middle + 0.5)), fade);
+}
+
+/** Where a point of the shut lips goes. The same movement is in scripts/make-hologram.py's lip_field. */
+float2 lip(float2 m, bool lower) {
+    float middle = 0.5 * (corners.x + corners.y);
+    float half_ = 0.5 * (corners.y - corners.x);
+    float u = (m.x - middle) / half_;
+    float wide_ = min(abs(u), 1.0);
+    float d = m.y - (seam.x + seam.y * float(parts.eval(float2(m.x + 0.5, 0.5)).b));
+    float along = abs(u) < 1.0 ? u * (1.5 - 0.5 * u * u) : sign(u) * exp(-(abs(u) - 1.0) * 2.2);
+    float dx = width * along * exp(-0.5 * d * d / 676.0);
+    float opening = pow(1.0 - pow(min(abs(u) / share, 1.0), 2.4), 1.15);
+    float dy;
+    if (lower) {
+        float far = smoothstep(0.0, 38.0, d);
+        float aside = max(abs(m.x - middle) - 38.0, 0.0) / 30.0;
+        dy = down * opening * (1.0 - far) + jaw * exp(-0.5 * aside * aside) * far * (1.0 - smoothstep(72.0, 122.0, d))
+            + roll * clamp(d, 0.0, 16.0) * exp(-max(d - 16.0, 0.0) / 14.0) * (1.0 - wide_ * wide_);
+    } else {
+        dy = -up * opening * (1.0 - smoothstep(0.0, 30.0, -d))
+            - roll * clamp(-d, 0.0, 11.0) * exp(-max(-d - 11.0, 0.0) / 12.0) * (1.0 - wide_ * wide_);
+    }
+    return float2(dx, dy);
+}
+
+/** Lays one half of the shut mouth, moved, over what is inside it. */
+float3 lay(float3 under, float2 m, bool lower) {
+    float2 from = m;
+    for (int i = 0; i < 9; i++) from = mix(from, m - lip(from, lower), 0.65);
+    float d = from.y - (seam.x + seam.y * float(parts.eval(float2(from.x + 0.5, 0.5)).b));
+    float cover = clamp(lower ? d + 0.9 : 1.6 - d, 0.0, 1.0);
+    return cover == 0.0 ? under : mix(under, float3(shut.eval(from + 0.5).rgb), cover);
+}
+
+float3 mouth(float2 m) {
+    // The upper teeth stay with the skull, the lower ones go with the jaw.
+    float2 low = float2(m.x, m.y - (jaw - openJaw) * 1.05);
+    float3 inside = mix(DARK, float3(wide.eval(float2(low.x, min(low.y, gums.y)) + 0.5).rgb), 0.92 * float(parts.eval(low + 0.5).g));
+    inside = mix(inside, float3(wide.eval(float2(m.x, max(m.y, gums.x)) + 0.5).rgb), float(parts.eval(m + 0.5).r));
+    inside = mix(DARK * 0.6, inside, clamp(0.25 + (up + down) / 14.0, 0.0, 1.0) * clamp(1.0 + width / 40.0, 0.6, 1.0));
+    return lay(lay(inside, m, false), m, true);
+}
+
+half4 main(float2 xy) {
+    float2 p = xy - 0.5;
+    float2 from = p;
+    float3 moved = float3(0.0);
+    for (int i = 0; i < 4; i++) {
+        moved = expression(mouthPlace(from));
+        from = p - moved.xy;
+    }
+    float4 colour = figure(from);
+    float2 m = mouthPlace(from);
+    if (m.x > 0.0 && m.y > 0.0 && m.x < mouthSize.x - 1.0 && m.y < mouthSize.y - 1.0) {
+        float over = laid * float(mask.eval(m + 0.5).r);
+        if (over > 0.0) colour.rgb = mix(colour.rgb, min(mouth(m) * gain, 1.0) * colour.a, over);
+    }
+    colour.rgb = min(colour.rgb * clamp(1.0 + moved.z, 0.6, 1.5), colour.a);
+    // A band of light passes down the figure, as a projector refreshing the figure; bright skin takes less of it, or it would
+    // change its colour.
+    float lit = 0.6 * (1.0 - smoothstep(6.0, 40.0, abs(xy.y - band)));
+    colour.rgb += lit * colour.rgb * (1.0 - colour.rgb / max(colour.a, 0.001));
+    if (mod(xy.y, 3.0) >= 2.0) colour.rgb *= 0.859;
+    return half4(colour * light);
+}
