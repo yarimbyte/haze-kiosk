@@ -50,7 +50,7 @@ yeniden deneyin.
 
 1. Bilgisayarınız için [Android'in platform araçlarını](https://developer.android.com/tools/releases/platform-tools) indirin
    ve zip dosyasını klasöre çıkarın.
-2. [Sürüm sayfasından](https://github.com/yarimbyte/haze-kiosk/releases) `haze-kiosk-sample-0.3.1.apk` dosyasını indirip
+2. [Sürüm sayfasından](https://github.com/yarimbyte/haze-kiosk/releases) `haze-kiosk-sample-0.3.2.apk` dosyasını indirip
    çıkardığınız `platform-tools` klasörüne, `adb`'nin yanına koyun.
 3. O klasörde bir terminal açın. Windows'ta klasörü açın, adres çubuğuna tıklayın, `powershell` yazıp Enter'a basın.
 
@@ -77,7 +77,7 @@ adb shell pm has-feature android.software.device_admin
 ## 5. Uygulamayı yükleyin
 
 ```sh
-adb install haze-kiosk-sample-0.3.1.apk
+adb install haze-kiosk-sample-0.3.2.apk
 ```
 
 Cevap `Success` olur.
