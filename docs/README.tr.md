@@ -36,21 +36,29 @@ tamamen silinir. Hazır bir örnek uygulama kullanır, kod gerekmez.
 
 ## Kendi uygulamanızda
 
-Android 9 ve üstü; uygulamanız Android 8'i destekleyebilir, orada kilit kapalı kalır. Uygulamanızın `build.gradle`
-dosyasına:
+Android 9 ve üstü; uygulamanız Android 8'i destekleyebilir, orada kilit kapalı kalır. `settings.gradle` dosyasına
+`ivy` bölümünü ekleyin:
 
 ```groovy
-repositories {
-    ivy {
-        url 'https://github.com/yarimbyte/haze-kiosk/releases/download'
-        patternLayout { artifact 'v[revision]/[artifact]-[revision].[ext]' }
-        metadataSources { artifact() }
-        content { includeModule 'io.github.yarimbyte', 'haze-kiosk' }
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        ivy {
+            url = uri("https://github.com/yarimbyte/haze-kiosk/releases/download")
+            patternLayout { artifact("v[revision]/[artifact]-[revision].[ext]") }
+            metadataSources { artifact() }
+            content { includeModule("io.github.yarimbyte", "haze-kiosk") }
+        }
     }
 }
+```
 
+Uygulamanızın `build.gradle` dosyasına (ikisi de Kotlin'de, yani `.gradle.kts` dosyasında aynen yazılır):
+
+```groovy
 dependencies {
-    implementation 'io.github.yarimbyte:haze-kiosk:0.3.1@aar'
+    implementation("io.github.yarimbyte:haze-kiosk:0.3.2@aar")
 }
 ```
 

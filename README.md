@@ -36,20 +36,28 @@ how to remove everything. It uses a ready-made sample app, so no code is needed.
 
 ## In your own app
 
-Android 9 or newer; the app may support Android 8, where the lock stays off. In your app's `build.gradle`:
+Android 9 or newer; the app may support Android 8, where the lock stays off. In `settings.gradle`, add the `ivy` part:
 
 ```groovy
-repositories {
-    ivy {
-        url 'https://github.com/yarimbyte/haze-kiosk/releases/download'
-        patternLayout { artifact 'v[revision]/[artifact]-[revision].[ext]' }
-        metadataSources { artifact() }
-        content { includeModule 'io.github.yarimbyte', 'haze-kiosk' }
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        ivy {
+            url = uri("https://github.com/yarimbyte/haze-kiosk/releases/download")
+            patternLayout { artifact("v[revision]/[artifact]-[revision].[ext]") }
+            metadataSources { artifact() }
+            content { includeModule("io.github.yarimbyte", "haze-kiosk") }
+        }
     }
 }
+```
 
+In your app's `build.gradle` (both files read the same in Kotlin, as `.gradle.kts`):
+
+```groovy
 dependencies {
-    implementation 'io.github.yarimbyte:haze-kiosk:0.3.1@aar'
+    implementation("io.github.yarimbyte:haze-kiosk:0.3.2@aar")
 }
 ```
 
