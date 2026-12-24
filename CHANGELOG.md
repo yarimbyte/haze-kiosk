@@ -2,6 +2,10 @@
 
 Versions follow semantic versioning. The version is in `VERSION` and in the git tag (`v0.1.0`).
 
+## 0.3.1
+
+- Pages only: what to know before you make a hologram. The library is unchanged.
+
 ## 0.3.0
 
 - A speaking hologram in `FaceView`: `setHologram`. It breathes, blinks and turns its head; its mouth follows the letters of the
