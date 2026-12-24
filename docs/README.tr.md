@@ -58,7 +58,7 @@ Uygulamanızın `build.gradle` dosyasına (ikisi de Kotlin'de, yani `.gradle.kts
 
 ```groovy
 dependencies {
-    implementation("io.github.yarimbyte:haze-kiosk:0.3.1@aar")
+    implementation("io.github.yarimbyte:haze-kiosk:0.3.2@aar")
 }
 ```
 

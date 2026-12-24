@@ -2,7 +2,7 @@
 
 Versions follow semantic versioning. The version is in `VERSION` and in the git tag (`v0.1.0`).
 
-## Unreleased
+## 0.3.2
 
 - The pages put the download address in `settings.gradle`; a new Android Studio project refuses it in `build.gradle`.
 

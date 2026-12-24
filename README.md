@@ -57,7 +57,7 @@ In your app's `build.gradle` (both files read the same in Kotlin, as `.gradle.kt
 
 ```groovy
 dependencies {
-    implementation("io.github.yarimbyte:haze-kiosk:0.3.1@aar")
+    implementation("io.github.yarimbyte:haze-kiosk:0.3.2@aar")
 }
 ```
 
