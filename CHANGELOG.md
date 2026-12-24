@@ -4,7 +4,8 @@ Versions follow semantic versioning. The version is in `VERSION` and in the git 
 
 ## 0.3.1
 
-- Pages only: what to know before you make a hologram. The library is unchanged.
+- The line of the voice moves with the lips; it was a twentieth of a second behind them.
+- The pages tell what to know before you make a hologram.
 
 ## 0.3.0
 

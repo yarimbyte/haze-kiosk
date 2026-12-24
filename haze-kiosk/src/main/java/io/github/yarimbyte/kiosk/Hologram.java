@@ -34,8 +34,6 @@ public final class Hologram {
 
     private static final String TAG = "Hologram";
     private static final String SHADER = "haze-kiosk/hologram.agsl";
-    /** Seconds from drawing a frame to seeing it, and from the sound's own clock to hearing it: measured on a Galaxy Tab S9 FE+. */
-    private static final float SEEN_AFTER = 0.055f;
     /** The mouth leaves its rest within this many seconds. */
     private static final float BEGINS_IN = 0.08f;
 
@@ -117,7 +115,7 @@ public final class Hologram {
             else Mouth.closed(mouth);
             return;
         }
-        float seconds = speech.seconds() + SEEN_AFTER;
+        float seconds = speech.seen();
         speech.mouth.at(seconds, mouth);
         begun = seconds < -Speech.LEAD_IN ? 0 : Math.min(1, begun + dt / BEGINS_IN);
         for (int i = 0; i < mouth.length; i++) mouth[i] = shut[i] + begun * (mouth[i] - shut[i]);
