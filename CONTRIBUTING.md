@@ -15,9 +15,10 @@ The tag `v<version>` and the GitHub release are made from that commit automatica
 ## Rules
 
 - Java and the Android SDK only, no other dependency. The lock works from Android 9; the library loads from Android 8.
-- The library only locks. A change that opens a network connection or collects something does not fit.
+- The library locks a device and shows the face on it. A change that opens a network connection or collects something does not fit.
 - Every change in behaviour that a computer can check comes with a test: `./gradlew :haze-kiosk:testDebugUnitTest`. Say in
   the pull request on which device you tried the lock itself.
+- No real person's face or voice goes into the repository.
 - Use fictional names, addresses and values in tests and examples.
 - `README.md` has a Turkish version in `docs/`; change both languages together.
 - Contributions are accepted under the Apache License 2.0, as in `LICENSE`.

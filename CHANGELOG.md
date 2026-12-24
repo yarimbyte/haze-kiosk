@@ -2,7 +2,13 @@
 
 Versions follow semantic versioning. The version is in `VERSION` and in the git tag (`v0.1.0`).
 
-## Unreleased
+## 0.3.0
+
+- A speaking hologram in `FaceView`: `setHologram`. It breathes, blinks and turns its head; its mouth follows the letters of the
+  voice, or its loudness. The mouth needs Android 13.
+- `VoicePlayer` plays a sentence and moves the mouth with what is heard.
+- Expressions: `show("smile")`, and `think` in the state `THINKING`.
+- `scripts/make-hologram.py` makes a hologram from one clip of a face. The sample keeps the face drawn by lines.
 
 ## 0.2.2
 

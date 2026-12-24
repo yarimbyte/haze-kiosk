@@ -12,14 +12,14 @@ Locked, Haze is a glowing orb with the clock and the date. A touch opens the orb
 
 ![The locked tablet: a glowing orb, the clock and the date](images/haze-locked.webp)
 
-Haze's code and its picture are not in this repository; the lock, and the design of the sample, are. This part needs a little
+Haze's face, voice and assistant are not in this repository; the lock, the speaking hologram and the design of the sample are. This part needs a little
 Android programming.
 
 ## What changed on the way
 
 | In the sample | In Haze |
 |---|---|
-| A face drawn by code | Our own picture as a hologram, in the same rings |
+| A face drawn by code | A hologram made from our own video, in the same rings |
 | The button tells the time | The button listens; the question goes to our assistant |
 | The box shows two fixed steps | The box shows what the assistant thinks and which tools it uses, as it happens |
 | Browser, camera, settings, apps | Our own panel, the browser, a keyboard for typing, the apps |
@@ -48,9 +48,10 @@ The buttons are in `res/layout/home.xml`, what they open is in `HomeActivity.onC
 
 ### 3. Change the face
 
-Keep `FaceView`, or put an `ImageView` with your own picture in its place in `home.xml` and take the `face` lines out of
-`HomeActivity`. A picture with a transparent background, in one colour, on the dark screen already looks like a hologram. Use
-a picture you have the rights to.
+Keep the face of lines, or make [a hologram from your own video](hologram.md#make-one-from-your-own-video), put its folder into
+the assets and call `face.setHologram("hologram")` in `HomeActivity`. Its lips need the sound
+itself: in `say()` write the sentence with `synthesizeToFile` and [play it with `VoicePlayer`](hologram.md#let-it-speak) instead of
+`speak`. Use a face you have the rights to.
 
 ### 4. Connect your assistant
 
