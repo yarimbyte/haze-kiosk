@@ -50,7 +50,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'io.github.yarimbyte:haze-kiosk:0.3.0@aar'
+    implementation 'io.github.yarimbyte:haze-kiosk:0.3.1@aar'
 }
 ```
 
@@ -150,6 +150,10 @@ Aynı komutun sonu değişir. Her biri kilidin durumunu yazar.
 - **Kilitliyken bildirimler ve son uygulamalar gizlidir.** Ana ekran düğmesi ve güç menüsü kalır.
 - **Güvenli mod uygulamanız olmadan başlar**, yani kilit de olmaz.
 - **Hologramın ağzı Android 13 ister.** Daha eskisinde kımıldar ve göz kırpar, ağzı kapalı durur.
+- **Ağız yalnızca sesin yüksekliğini bilirse az açılır**; Android'in kendi sesinde böyledir. [Harfleri ve
+  sürelerini](hologram.tr.md#konuşturun) de verirseniz ağız onların şeklini alır.
+- **Hologram yapma adımı henüz kamerayla çekilmiş bir insan videosunda denenmedi**, yalnızca bilgisayarda üretilmiş
+  videolarla denendi. Sizinkinde sorun çıkarsa issue açın.
 - **Ağ bağlantısı açmaz** ve hiçbir veri toplamaz.
 
 Android 16 yüklü Galaxy Tab S9 FE+ ile denendi. Başka cihazda denenmedi.

@@ -14,6 +14,9 @@ public final class Speech {
     /** Seconds of silence {@link VoicePlayer} plays before a sentence a face says: lips move before their first sound. */
     static final float LEAD_IN = 0.25f;
 
+    /** Seconds from drawing a frame to seeing it, and from the sound's own clock to hearing it: measured on a Galaxy Tab S9 FE+. */
+    private static final float SEEN_AFTER = 0.055f;
+
     private static volatile Speech current;
     /** The view that shows the face; null when none is on the screen. */
     private static volatile Object face;
@@ -56,9 +59,14 @@ public final class Speech {
         current = this;
     }
 
-    /** How loud it is now, 0..1. */
+    /** How loud it is, 0..1, when a frame drawn now is seen. */
     public float volume() {
-        return mouth.volume(seconds());
+        return mouth.volume(seen());
+    }
+
+    /** Where the sentence is when a frame drawn now is seen: the lips and all that moves with the voice take this moment. */
+    float seen() {
+        return seconds() + SEEN_AFTER;
     }
 
     /** Whether the lips still have something to say: the device has taken the samples before they are heard. */

@@ -49,7 +49,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'io.github.yarimbyte:haze-kiosk:0.3.0@aar'
+    implementation 'io.github.yarimbyte:haze-kiosk:0.3.1@aar'
 }
 ```
 
@@ -149,6 +149,10 @@ The same command with another ending. Each answers with the state of the lock.
 - **Notifications and recent apps are hidden** while the lock is on. The Home button and the power menu stay.
 - **Safe mode starts without your app**, so also without the lock.
 - **The hologram's mouth needs Android 13.** Before that it moves and blinks with its mouth shut.
+- **The mouth opens only a little when it knows just how loud the voice is**, as with Android's own voice. Give it the
+  [letters and their times](docs/hologram.md#let-it-speak) as well, and it takes their shape.
+- **Making a hologram has not been tried with a filmed person yet**, only with computer-made clips. If yours gives you trouble,
+  open an issue.
 - **It opens no network connection** and collects nothing.
 
 Tried on a Galaxy Tab S9 FE+ with Android 16. Other devices have not been tried.
